@@ -56,27 +56,27 @@ export default function ShopPage() {
               Shop by Category
             </h2>
           </div>
+<div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  {categories.map((category) => (
+    <Link
+      key={category.name}
+      href={`/shop/${category.name.toLowerCase()}`}
+      className="border border-[#F0D8E6] bg-[#FFF8FC] px-7 py-12 text-center transition-all duration-300 hover:border-[#D4A631] hover:bg-[#FFF5FA]"
+    >
+      <h3 className="font-heading text-3xl text-[#71304F]">
+        {category.name}
+      </h3>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {categories.map((category) => (
-              <div
-                key={category.name}
-                className="border border-[#F0D8E6] bg-[#FFF8FC] px-7 py-12 text-center transition-all duration-300 hover:border-[#D4A631] hover:bg-[#FFF5FA]"
-              >
-                <h3 className="font-heading text-3xl text-[#71304F]">
-                  {category.name}
-                </h3>
+      <p className="mx-auto mt-4 max-w-xs text-sm leading-7 text-[#8B6478]">
+        {category.description}
+      </p>
 
-                <p className="mx-auto mt-4 max-w-xs text-sm leading-7 text-[#8B6478]">
-                  {category.description}
-                </p>
-
-                <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-[#D43185]">
-                  Coming Soon
-                </p>
-              </div>
-            ))}
-          </div>
+      <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-[#D43185]">
+        Explore Collection
+      </p>
+    </Link>
+  ))}
+</div>
         </section>
 
         <section className="bg-[#FFF5FA] px-6 py-16 text-center">
