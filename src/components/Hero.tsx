@@ -23,11 +23,11 @@ export default function Hero() {
           <div className="absolute inset-0 flex items-center justify-center px-6 text-center">
             <div className="max-w-3xl">
               <h1 className="font-heading text-4xl font-semibold leading-tight text-white drop-shadow-lg sm:text-5xl lg:text-7xl">
-                Jewellery That Makes You Feel Like a Goddess
+                Goddess Girl Goddess Jewels
               </h1>
 
               <p className="mx-auto mt-5 max-w-xl text-base font-medium text-white drop-shadow-md sm:text-lg">
-                Discover your next favourite piece and let your style shine.
+                Build your Stack, Exculsive Jewel Pieces
               </p>
 
               <Link
