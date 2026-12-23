@@ -40,7 +40,7 @@ export default function Home() {
                 <Link
                   key={category}
                   href={`/shop/${category.toLowerCase()}`}
-                  className="flex min-h-36 items-center justify-center border border-[#F0D8E6] bg-[#F8B9E2] p-5 transition-all duration-300 hover:border-[#D4A631] hover:bg-[#FFEAF5]"
+                  className="flex min-h-36 items-center justify-center border border-[#F0D8E6] bg-[#FFC2F8] p-5 transition-all duration-300 hover:border-[#D4A631] hover:bg-[#FFEAF5]"
                 >
                   <h3 className="font-heading text-2xl text-white">
                     {category}
@@ -52,7 +52,7 @@ export default function Home() {
         </section>
 
         {/* Goddess Globe Collection */}
-        <section className="bg-[#F8B9E2] px-6 py-20">
+        <section className="bg-[#FFC2F8] px-6 py-20">
           <div className="mx-auto max-w-5xl text-center">
             <p className="mb-3 text-sm uppercase tracking-[0.3em] text-[#D4A631]">
               Jewellery Without Borders
@@ -105,7 +105,7 @@ export default function Home() {
         </section>
 
         {/* Our Story */}
-        <section className="bg-[#F8B9E2] px-6 py-20">
+        <section className="bg-[#FFC2F8] px-6 py-20">
           <div className="mx-auto max-w-4xl text-center">
             <p className="mb-3 text-sm uppercase tracking-[0.3em] text-[#D4A631]">
               Welcome to Our World
