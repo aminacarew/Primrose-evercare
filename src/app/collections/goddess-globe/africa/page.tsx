@@ -1,12 +1,13 @@
+import Link from "next/link";
+
 const countries = [
   "Ghana",
-  "Nigeria",
-  "South Africa",
   "Kenya",
+  "Nigeria",
+  "Sierra Leone",
+  "South Africa",
   "Uganda",
   "Zimbabwe",
-  "Sierra Leone",
-  "Jamaica",
 ];
 
 export default function AfricaPage() {
@@ -32,13 +33,23 @@ export default function AfricaPage() {
 
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {countries.map((country) => (
-            <div
+            <Link
               key={country}
-              className="flex min-h-32 items-center justify-center rounded-2xl border border-[#FFC2F8] bg-[#FFF5FC] p-6 font-heading text-2xl font-semibold text-[#D43185]"
+              href={`/collections/goddess-globe/africa/${country.toLowerCase().replaceAll(" ", "-")}`}
+              className="flex min-h-32 items-center justify-center rounded-2xl border border-[#FFC2F8] bg-[#FFF5FC] p-6 font-heading text-2xl font-semibold text-[#D43185] transition-all duration-300 hover:bg-[#FFC2F8]"
             >
               {country}
-            </div>
+            </Link>
           ))}
+        </div>
+
+        <div className="mt-16">
+          <Link
+            href="/collections/goddess-globe"
+            className="inline-block rounded-full bg-[#D43185] px-8 py-3 text-white transition hover:bg-[#71304F]"
+          >
+            Back to All Regions
+          </Link>
         </div>
       </div>
     </main>
