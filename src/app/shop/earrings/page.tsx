@@ -2,6 +2,21 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
+const products = [
+  {
+    name: "Everyday Elegance",
+    description: "A beautiful addition to your everyday jewellery collection.",
+  },
+  {
+    name: "Timeless Statement",
+    description: "A standout piece to bring your personal style to life.",
+  },
+  {
+    name: "Classic Charm",
+    description: "A timeless design for every occasion.",
+  },
+];
+
 export default function EarringsPage() {
   return (
     <>
@@ -24,8 +39,8 @@ export default function EarringsPage() {
           </p>
         </section>
 
-        <section className="px-6 py-20 text-center">
-          <div className="mx-auto max-w-2xl rounded-2xl border border-[#F0D8E6] bg-[#FFF8FC] px-8 py-16">
+        <section className="mx-auto max-w-7xl px-6 py-20">
+          <div className="text-center">
             <p className="mb-4 text-sm uppercase tracking-[0.25em] text-[#D4A631]">
               Coming Soon
             </p>
@@ -34,7 +49,7 @@ export default function EarringsPage() {
               Something Beautiful Is Coming
             </h2>
 
-            <p className="leading-relaxed text-[#8B6478]">
+            <p className="mx-auto max-w-2xl leading-relaxed text-[#8B6478]">
               Our earrings collection is being prepared. Please check back
               soon to discover your next favourite pieces.
             </p>
@@ -42,6 +57,40 @@ export default function EarringsPage() {
             <p className="mt-8 text-xl font-heading text-[#D43185]">
               Shine Like the Goddess You Are
             </p>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {products.map((product) => (
+              <div
+                key={product.name}
+                className="overflow-hidden rounded-2xl border border-[#F0D8E6] bg-white"
+              >
+                <div className="flex aspect-square items-center justify-center bg-[#FFF8FC] px-6 text-center">
+                  <div>
+                    <p className="font-heading text-2xl text-[#D43185]">
+                      Goddess Empire
+                    </p>
+                    <p className="mt-2 text-xs uppercase tracking-[0.2em] text-[#8B6478]">
+                      Product image coming soon
+                    </p>
+                  </div>
+                </div>
+
+                <div className="px-5 py-6 text-center">
+                  <h3 className="font-heading text-2xl text-[#71304F]">
+                    {product.name}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-7 text-[#8B6478]">
+                    {product.description}
+                  </p>
+
+                  <p className="mt-5 text-sm font-semibold uppercase tracking-wider text-[#D43185]">
+                    Coming Soon
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
 
