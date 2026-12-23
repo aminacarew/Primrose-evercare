@@ -117,7 +117,3 @@ export default function BraceletsPage() {
     </>
   );
 }
-      <Footer />
-    </>
-  );
-}
