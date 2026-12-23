@@ -1,17 +1,16 @@
+"use client";
+
+import { useState } from "react";
+import { useParams } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-type ProductPageProps = {
-  params: Promise<{
-    slug: string;
-  }>;
-};
+export default function ProductPage() {
+  const params = useParams<{ slug: string }>();
+  const [quantity, setQuantity] = useState(1);
 
-export default async function ProductPage({ params }: ProductPageProps) {
-  const { slug } = await params;
-
-  const productName = slug
+  const productName = params.slug
     .split("-")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
@@ -74,6 +73,40 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 <p className="mt-2 text-sm text-[#8B6478]">
                   Product options will be available soon.
                 </p>
+              </div>
+
+              <div className="mt-8">
+                <p className="mb-3 text-sm font-semibold text-[#71304F]">
+                  Quantity
+                </p>
+
+                <div className="inline-flex items-center border border-[#F0D8E6]">
+                  <button
+                    type="button"
+                    onClick={() => setQuantity((current) => Math.max(1, current - 1))}
+                    disabled={quantity === 1}
+                    aria-label="Decrease quantity"
+                    className="px-5 py-3 text-lg text-[#D43185] transition hover:bg-[#FFF8FC] disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    −
+                  </button>
+
+                  <span
+                    className="min-w-12 text-center text-sm font-semibold text-[#71304F]"
+                    aria-live="polite"
+                  >
+                    {quantity}
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={() => setQuantity((current) => current + 1)}
+                    aria-label="Increase quantity"
+                    className="px-5 py-3 text-lg text-[#D43185] transition hover:bg-[#FFF8FC]"
+                  >
+                    +
+                  </button>
+                </div>
               </div>
 
               <button
