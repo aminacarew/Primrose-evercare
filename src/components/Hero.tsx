@@ -29,13 +29,12 @@ export default function Hero() {
               <p className="mx-auto mt-5 max-w-xl text-base font-medium text-[#D4A631] drop-shadow-md sm:text-lg">
   Build your Stack, Exculsive Jewel Pieces
 </p>
-
-              <Link
-                <Link href="/collections/goddess-globe"
-                className="mt-8 inline-flex items-center justify-center border-2 border-[#FFC2F8] bg-[#FFC2F8] px-8 py-4 text-sm font-semibold tracking-[0.16em] text-[#D43185] transition-all duration-300 hover:bg-white hover:border-white"
-              >
-                SHOP THE COLLECTION
-              </Link>
+<Link
+  href="/collections/goddess-globe"
+  className="mt-8 inline-flex items-center justify-center border-2 border-[#FFC2F8] bg-[#FFC2F8] px-8 py-4 text-sm font-semibold tracking-[0.16em] text-[#D43185] transition-all duration-300 hover:bg-white hover:border-white"
+>
+  SHOP THE COLLECTION
+</Link>
             </div>
           </div>
         </div>
