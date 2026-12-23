@@ -34,14 +34,15 @@ export default function Home() {
               Discover beautiful pieces to express your style and celebrate
               the goddess within.
             </p>
+
             <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-5">
               {categories.map((category) => (
                 <Link
                   key={category}
                   href={`/shop/${category.toLowerCase()}`}
-                  className="flex min-h-36 items-center justify-center border border-[#F0D8E6] bg-[#FFF5FA] p-5 transition-all duration-300 hover:border-[#D4A631] hover:bg-[#FFEAF5]"
+                  className="flex min-h-36 items-center justify-center border border-[#F0D8E6] bg-[#F8B9E2] p-5 transition-all duration-300 hover:border-[#D4A631] hover:bg-[#FFEAF5]"
                 >
-                  <h3 className="font-heading text-2xl text-[#71304F]">
+                  <h3 className="font-heading text-2xl text-white">
                     {category}
                   </h3>
                 </Link>
@@ -49,14 +50,15 @@ export default function Home() {
             </div>
           </div>
         </section>
+
         {/* Goddess Globe Collection */}
-        <section className="bg-[#FFF5FA] px-6 py-20">
+        <section className="bg-[#F8B9E2] px-6 py-20">
           <div className="mx-auto max-w-5xl text-center">
             <p className="mb-3 text-sm uppercase tracking-[0.3em] text-[#D4A631]">
               Jewellery Without Borders
             </p>
 
-            <h2 className="font-heading text-4xl text-[#71304F] md:text-5xl">
+            <h2 className="font-heading text-4xl text-white md:text-5xl">
               The Goddess Globe Collection
             </h2>
 
@@ -103,13 +105,13 @@ export default function Home() {
         </section>
 
         {/* Our Story */}
-        <section className="bg-[#FFF5FA] px-6 py-20">
+        <section className="bg-[#F8B9E2] px-6 py-20">
           <div className="mx-auto max-w-4xl text-center">
             <p className="mb-3 text-sm uppercase tracking-[0.3em] text-[#D4A631]">
               Welcome to Our World
             </p>
 
-            <h2 className="font-heading text-4xl text-[#71304F] md:text-5xl">
+            <h2 className="font-heading text-4xl text-white md:text-5xl">
               Every Goddess Deserves to Shine
             </h2>
 
