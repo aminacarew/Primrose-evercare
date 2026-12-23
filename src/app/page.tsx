@@ -62,7 +62,7 @@ export default function Home() {
               The Goddess Globe Collection
             </h2>
 
-            <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-[#8B6478]">
+            <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-white">
               Celebrate the beauty, culture and inspiration of the world
               through our Goddess Globe Collection. Explore jewellery
               inspired by different regions and their unique stories.
@@ -115,7 +115,7 @@ export default function Home() {
               Every Goddess Deserves to Shine
             </h2>
 
-            <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-[#8B6478]">
+            <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-white">
               Goddess Empire is a celebration of individuality, confidence
               and self-expression. We believe jewellery is more than an
               accessory — it is a way to tell your story, express your
@@ -161,6 +161,9 @@ export default function Home() {
       </main>
 
       <Footer />
+    </>
+  );
+}
     </>
   );
 }
