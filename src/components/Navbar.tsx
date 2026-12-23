@@ -47,7 +47,7 @@ export default function Navbar() {
         <div className="mx-auto flex min-h-[104px] max-w-[1500px] items-center justify-between gap-5 px-5 py-3 lg:px-10">
           <Link href="/" className="flex shrink-0 items-center">
             <Image
-              src="/goddess-empire-logo-transparent.png"
+              src="/goddess-empire-logo-transparent.PNG"
               alt="Goddess Empire"
               width={230}
               height={90}
