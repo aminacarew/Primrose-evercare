@@ -34,8 +34,19 @@ export default function Home() {
               Discover beautiful pieces to express your style and celebrate
               the goddess within.
             </p>
-
-            <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-5">
+<div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-5">
+  {categories.map((category) => (
+    <Link
+      key={category}
+      href={`/shop/${category.toLowerCase()}`}
+      className="flex min-h-36 items-center justify-center border border-[#F0D8E6] bg-[#FFF5FA] p-5 transition-all duration-300 hover:border-[#D4A631] hover:bg-[#FFEAF5]"
+    >
+      <h3 className="font-heading text-2xl text-[#71304F]">
+        {category}
+      </h3>
+    </Link>
+  ))}
+</div>
               {categories.map((category) => (
                 <div
                   key={category}
