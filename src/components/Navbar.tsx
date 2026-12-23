@@ -25,8 +25,16 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
-      <div className="flex items-center justify-center bg-white px-3 py-2 text-center">
-  <p className="font-heading text-base font-semibold tracking-[0.12em] text-[#D43185]">
+     <div
+  className="flex items-center justify-center px-3 py-2 text-center"
+  style={{
+    backgroundImage:
+      "linear-gradient(rgba(255,194,248,0.18), rgba(255,194,248,0.18)), url('/images/pink-silk.png')",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+  }}
+>
+  <p className="font-heading text-base font-semibold tracking-[0.12em] text-[#71304F]">
     Welcome to GODDESS EMPIRE
   </p>
 </div>
@@ -38,11 +46,8 @@ export default function Navbar() {
             : ""
         }`}
         style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,194,248,0.18), rgba(255,194,248,0.18)), url('/images/pink-silk.png')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
+  backgroundColor: "#FFFFFF",
+}}
       >
         <div className="mx-auto flex min-h-[104px] max-w-[1500px] items-center justify-between gap-5 px-5 py-3 lg:px-10">
           <Link href="/" className="flex shrink-0 items-center">
@@ -61,14 +66,13 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="whitespace-nowrap font-heading text-base font-semibold tracking-wide text-[#71304F] transition-colors hover:text-[#D43185]"
-              >
+className="whitespace-nowrap font-heading text-base font-semibold tracking-wide text-[#D43185] transition-colors hover:text-[#71304F]"              >
                 {link.label}
               </Link>
             ))}
           </div>
 
-          <div className="hidden shrink-0 items-center gap-4 text-[#71304F] md:flex">
+          <div className="hidden shrink-0 items-center gap-4 text-[#D43185] md:flex">
             <button aria-label="Search" className="transition-colors hover:text-[#D43185]">
               <Search size={21} strokeWidth={1.6} />
             </button>
@@ -81,7 +85,7 @@ export default function Navbar() {
           </div>
 
           <button
-            className="p-2 text-[#71304F] md:hidden"
+            className="p-2 text-[#D43185] md:hidden"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle navigation menu"
             aria-expanded={isOpen}
@@ -95,7 +99,7 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="font-heading text-base font-semibold text-[#71304F] hover:text-[#D43185]"
+              className="font-heading text-base font-semibold text-[#D43185] hover:text-[#71304F]"
             >
               {link.label}
             </Link>
@@ -110,7 +114,7 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  className="text-sm font-medium text-[#71304F] hover:text-[#D43185]"
+                  className="text-sm font-medium text-[#D43185] hover:text-[#71304F]"
                 >
                   {link.label}
                 </Link>
