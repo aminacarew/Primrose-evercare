@@ -72,18 +72,18 @@ className="whitespace-nowrap font-heading text-base font-semibold tracking-wide 
             ))}
           </div>
 
-          <div className="hidden shrink-0 items-center gap-4 text-[#D43185] md:flex">
-            <button aria-label="Search" className="transition-colors hover:text-[#71304F]"
-              <Search size={21} strokeWidth={1.6} />
-            </button>
-            <button aria-label="My account" className="transition-colors hover:text-[#71304F]"
-              <UserRound size={21} strokeWidth={1.6} />
-            </button>
-            <button aria-label="Shopping bag" className="transition-colors hover:text-[#71304F]"
-              <ShoppingBag size={21} strokeWidth={1.6} />
-            </button>
-          </div>
-
+          
+<div className="hidden shrink-0 items-center gap-4 text-[#D43185] md:flex">
+  <button aria-label="Search" className="transition-colors hover:text-[#71304F]">
+    <Search size={21} strokeWidth={1.6} />
+  </button>
+  <button aria-label="My account" className="transition-colors hover:text-[#71304F]">
+    <UserRound size={21} strokeWidth={1.6} />
+  </button>
+  <button aria-label="Shopping bag" className="transition-colors hover:text-[#71304F]">
+    <ShoppingBag size={21} strokeWidth={1.6} />
+  </button>
+</div>
           <button
             className="p-2 text-[#D43185] md:hidden"
             onClick={() => setIsOpen(!isOpen)}
