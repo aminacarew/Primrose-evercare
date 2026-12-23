@@ -1,11 +1,11 @@
 const regions = [
   "Africa",
-  "North America",
-  "South America",
-  "Europe",
   "Asia",
-  "Oceania",
   "Caribbean",
+  "Europe",
+  "North America",
+  "Oceania",
+  "South America",
 ];
 
 export default function GoddessGlobePage() {
