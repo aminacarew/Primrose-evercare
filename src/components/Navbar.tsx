@@ -61,7 +61,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="whitespace-nowrap text-sm font-medium tracking-wide text-[#71304F] transition-colors hover:text-[#D43185]"
+                className="whitespace-nowrap font-heading text-base font-medium tracking-wide text-[#71304F] transition-colors hover:text-[#D43185]"
               >
                 {link.label}
               </Link>
