@@ -47,17 +47,6 @@ export default function Home() {
     </Link>
   ))}
 </div>
-              {categories.map((category) => (
-                <div
-                  key={category}
-                  className="flex min-h-36 items-center justify-center border border-[#F0D8E6] bg-[#FFF5FA] p-5 transition-all duration-300 hover:border-[#D4A631] hover:bg-[#FFEAF5]"
-                >
-                  <h3 className="font-heading text-2xl text-[#71304F]">
-                    {category}
-                  </h3>
-                </div>
-              ))}
-            </div>
         </section>
 
         {/* Goddess Globe Collection */}
