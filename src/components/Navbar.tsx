@@ -129,5 +129,3 @@ export default function Navbar() {
     </header>
   );
 }
-
-Then follow these steps
