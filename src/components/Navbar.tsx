@@ -26,7 +26,7 @@ export default function Navbar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
       <div className="flex items-center justify-center bg-white px-3 py-2 text-center">
-        <p className="font-heading text-base font-medium tracking-[0.12em] text-[#D43185]">
+        className="font-heading text-base font-medium text-[#71304F] hover:text-[#D43185]"
   Welcome to GODDESS EMPIRE
 </p>
       </div>
