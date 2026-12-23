@@ -8,7 +8,7 @@ import Link from "next/link";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/shop", label: "Shop" },
-  { href: "/collections/goddess-globe", label: "The Goddess Globe Collection" },
+  { href: "/collections/goddess-globe", label: "Goddess Globe Collection" },
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },
 ];
