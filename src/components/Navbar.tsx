@@ -25,29 +25,26 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
-     <div
-  className="flex items-center justify-center px-3 py-2 text-center"
-  style={{
-    backgroundImage:
-      "linear-gradient(rgba(255,194,248,0.18), rgba(255,194,248,0.18)), url('/images/pink-silk.png')",
-    backgroundSize: "cover",
-    backgroundPosition: "center",
-  }}
->
-  <p className="font-heading text-base font-semibold tracking-[0.12em] text-[#71304F]">
-    Welcome to GODDESS EMPIRE
-  </p>
-</div>
+      <div
+        className="flex items-center justify-center px-3 py-2 text-center"
+        style={{
+          backgroundImage: "url('/goddess-silk-header.PNG')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <p className="font-heading text-base font-semibold tracking-[0.12em] text-[#71304F]">
+          Welcome to GODDESS EMPIRE
+        </p>
+      </div>
 
       <nav
         className={`relative border-b border-[#D43185]/15 transition-all duration-300 ${
-          scrolled
-            ? "shadow-md"
-            : ""
+          scrolled ? "shadow-md" : ""
         }`}
         style={{
-  backgroundColor: "#FFFFFF",
-}}
+          backgroundColor: "#FFFFFF",
+        }}
       >
         <div className="mx-auto flex min-h-[104px] max-w-[1500px] items-center justify-between gap-5 px-5 py-3 lg:px-10">
           <Link href="/" className="flex shrink-0 items-center">
@@ -66,24 +63,25 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-className="whitespace-nowrap font-heading text-base font-semibold tracking-wide text-[#D43185] transition-colors hover:text-[#71304F]"              >
+                className="whitespace-nowrap font-heading text-base font-semibold tracking-wide text-[#D43185] transition-colors hover:text-[#71304F]"
+              >
                 {link.label}
               </Link>
             ))}
           </div>
 
-          
-<div className="hidden shrink-0 items-center gap-4 text-[#D43185] md:flex">
-  <button aria-label="Search" className="transition-colors hover:text-[#71304F]">
-    <Search size={21} strokeWidth={1.6} />
-  </button>
-  <button aria-label="My account" className="transition-colors hover:text-[#71304F]">
-    <UserRound size={21} strokeWidth={1.6} />
-  </button>
-  <button aria-label="Shopping bag" className="transition-colors hover:text-[#71304F]">
-    <ShoppingBag size={21} strokeWidth={1.6} />
-  </button>
-</div>
+          <div className="hidden shrink-0 items-center gap-4 text-[#D43185] md:flex">
+            <button aria-label="Search" className="transition-colors hover:text-[#71304F]">
+              <Search size={21} strokeWidth={1.6} />
+            </button>
+            <button aria-label="My account" className="transition-colors hover:text-[#71304F]">
+              <UserRound size={21} strokeWidth={1.6} />
+            </button>
+            <button aria-label="Shopping bag" className="transition-colors hover:text-[#71304F]">
+              <ShoppingBag size={21} strokeWidth={1.6} />
+            </button>
+          </div>
+
           <button
             className="p-2 text-[#D43185] md:hidden"
             onClick={() => setIsOpen(!isOpen)}
@@ -131,3 +129,5 @@ className="whitespace-nowrap font-heading text-base font-semibold tracking-wide 
     </header>
   );
 }
+
+Then follow these steps
