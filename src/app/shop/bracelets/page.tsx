@@ -2,6 +2,21 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
+const products = [
+  {
+    name: "Everyday Elegance",
+    description: "A beautiful addition to your everyday jewellery collection.",
+  },
+  {
+    name: "Timeless Statement",
+    description: "A standout piece to bring your personal style to life.",
+  },
+  {
+    name: "Classic Charm",
+    description: "A timeless design for every occasion.",
+  },
+];
+
 export default function BraceletsPage() {
   return (
     <>
@@ -38,16 +53,40 @@ export default function BraceletsPage() {
               Our beautiful bracelet collection is coming soon.
               Check back to discover the pieces we've selected for you.
             </p>
+          </div>
 
-            <div className="mx-auto mt-10 max-w-2xl border border-[#F0D8E6] bg-[#FFF8FC] px-6 py-16">
-              <p className="font-heading text-3xl text-[#D43185]">
-                Something Beautiful Is Coming
-              </p>
+          <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {products.map((product) => (
+              <div
+                key={product.name}
+                className="overflow-hidden border border-[#F0D8E6] bg-white"
+              >
+                <div className="flex aspect-square items-center justify-center bg-[#FFF8FC] px-6 text-center">
+                  <div>
+                    <p className="font-heading text-2xl text-[#D43185]">
+                      Goddess Empire
+                    </p>
+                    <p className="mt-2 text-xs uppercase tracking-[0.2em] text-[#8B6478]">
+                      Product image coming soon
+                    </p>
+                  </div>
+                </div>
 
-              <p className="mt-4 text-sm text-[#8B6478]">
-                Our bracelets will be revealed here soon.
-              </p>
-            </div>
+                <div className="px-5 py-6 text-center">
+                  <h3 className="font-heading text-2xl text-[#71304F]">
+                    {product.name}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-7 text-[#8B6478]">
+                    {product.description}
+                  </p>
+
+                  <p className="mt-5 text-sm font-semibold uppercase tracking-wider text-[#D43185]">
+                    Coming Soon
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -74,6 +113,10 @@ export default function BraceletsPage() {
         </section>
       </main>
 
+      <Footer />
+    </>
+  );
+}
       <Footer />
     </>
   );
