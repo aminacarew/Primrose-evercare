@@ -15,12 +15,16 @@ export default function ProductPage() {
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 
+  const nameParts = productName.split(" ");
+  const finalWord = nameParts.pop() ?? productName;
+  const mainName = nameParts.join(" ");
+
   return (
     <>
       <Navbar />
 
       <main className="bg-white">
-        <section className="mx-auto max-w-7xl px-6 py-16">
+        <section className="mx-auto max-w-7xl px-6 py-12 md:py-16">
           <Link
             href="/shop"
             className="text-sm text-[#D43185] transition hover:text-[#71304F]"
@@ -28,28 +32,47 @@ export default function ProductPage() {
             ← Back to Shop
           </Link>
 
-          <div className="mt-10 grid grid-cols-1 items-center gap-12 md:grid-cols-2">
-            <div className="flex aspect-square items-center justify-center border border-[#F0D8E6] bg-[#FFF8FC] px-6 text-center">
+          <div className="mt-10 grid grid-cols-1 items-stretch gap-10 md:grid-cols-2 md:gap-12">
+            {/* Large portrait product image area */}
+            <div className="flex aspect-[4/5] min-h-[420px] w-full items-center justify-center border border-[#F0D8E6] bg-[#FFF8FC] px-6 text-center">
               <div>
-                <p className="font-heading text-4xl text-[#D43185]">
+                <p className="font-heading text-4xl text-[#D43185] md:text-5xl">
                   Goddess Empire
                 </p>
-                <p className="mt-3 text-xs uppercase tracking-[0.2em] text-[#8B6478]">
+                <p className="mt-4 text-xs uppercase tracking-[0.2em] text-[#8B6478]">
                   Product photograph coming soon
                 </p>
               </div>
             </div>
 
-            <div className="py-8">
-              <p className="mb-4 text-sm uppercase tracking-[0.3em] text-[#D4A631]">
+            {/* Product information */}
+            <div className="flex flex-col justify-center py-8">
+              <p className="mb-5 text-sm uppercase tracking-[0.3em] text-[#D4A631]">
                 Goddess Empire Jewellery
               </p>
 
-              <h1 className="font-heading text-4xl text-[#71304F] md:text-5xl">
-                {productName}
+              <h1 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 leading-[1.05]">
+                {mainName && (
+                  <span className="font-sans text-5xl font-bold tracking-tight text-[#71304F] md:text-6xl lg:text-7xl">
+                    {mainName}
+                  </span>
+                )}
+
+                <span
+                  className="italic"
+                  style={{
+                    fontFamily: "'Brush Script MT', 'Segoe Script', cursive",
+                    color: "#FFC2F8",
+                    fontSize: "clamp(3.5rem, 6vw, 5.5rem)",
+                    fontWeight: 400,
+                    textShadow: "1px 1px 0 #71304F",
+                  }}
+                >
+                  {finalWord}
+                </span>
               </h1>
 
-              <p className="mt-5 text-lg font-semibold text-[#D43185]">
+              <p className="mt-6 text-lg font-semibold text-[#D43185]">
                 Price coming soon
               </p>
 
@@ -83,7 +106,9 @@ export default function ProductPage() {
                 <div className="inline-flex items-center border border-[#F0D8E6]">
                   <button
                     type="button"
-                    onClick={() => setQuantity((current) => Math.max(1, current - 1))}
+                    onClick={() =>
+                      setQuantity((current) => Math.max(1, current - 1))
+                    }
                     disabled={quantity === 1}
                     aria-label="Decrease quantity"
                     className="px-5 py-3 text-lg text-[#D43185] transition hover:bg-[#FFF8FC] disabled:cursor-not-allowed disabled:opacity-40"
@@ -112,9 +137,9 @@ export default function ProductPage() {
               <button
                 type="button"
                 disabled
-                className="mt-8 w-full cursor-not-allowed bg-[#D43185] px-8 py-4 text-sm font-semibold uppercase tracking-wider text-white opacity-60"
+                className="mt-8 w-full cursor-not-allowed border border-[#F0D8E6] bg-[#FFF8FC] px-8 py-4 text-sm font-semibold uppercase tracking-wider text-[#71304F] opacity-70"
               >
-                Coming Soon
+                Add to Basket — Coming Soon
               </button>
 
               <p className="mt-4 text-center text-xs text-[#8B6478]">
