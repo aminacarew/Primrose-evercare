@@ -39,7 +39,7 @@ export default function Navbar() {
         }`}
         style={{
           backgroundImage:
-            "linear-gradient(rgba(255,194,248,0.18), rgba(255,194,248,0.18)), url('/images/pink-silk.jpg')",
+            "linear-gradient(rgba(255,194,248,0.18), rgba(255,194,248,0.18)), url('/images/pink-silk.png')",
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
