@@ -33,7 +33,6 @@ export default function ProductPage() {
           </Link>
 
           <div className="mt-10 grid grid-cols-1 items-stretch gap-10 md:grid-cols-2 md:gap-12">
-            {/* Large portrait product image area */}
             <div className="flex aspect-[4/5] min-h-[420px] w-full items-center justify-center border border-[#F0D8E6] bg-[#FFF8FC] px-6 text-center">
               <div>
                 <p className="font-heading text-4xl text-[#D43185] md:text-5xl">
@@ -45,7 +44,6 @@ export default function ProductPage() {
               </div>
             </div>
 
-            {/* Product information */}
             <div className="flex flex-col justify-center py-8">
               <p className="mb-5 text-sm uppercase tracking-[0.3em] text-[#D4A631]">
                 Goddess Empire Jewellery
@@ -65,7 +63,6 @@ export default function ProductPage() {
                     color: "#FFC2F8",
                     fontSize: "clamp(3.5rem, 6vw, 5.5rem)",
                     fontWeight: 400,
-                    textShadow: "1px 1px 0 #71304F",
                   }}
                 >
                   {finalWord}
@@ -137,7 +134,7 @@ export default function ProductPage() {
               <button
                 type="button"
                 disabled
-                className="mt-8 w-full cursor-not-allowed border border-[#F0D8E6] bg-[#FFF8FC] px-8 py-4 text-sm font-semibold uppercase tracking-wider text-[#71304F] opacity-70"
+                className="mt-8 w-full cursor-not-allowed border border-[#F0D8E6] bg-[#FFC2F8] px-8 py-4 text-sm font-semibold uppercase tracking-wider text-[#71304F] opacity-70"
               >
                 Add to Basket — Coming Soon
               </button>
