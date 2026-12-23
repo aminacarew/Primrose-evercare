@@ -3,6 +3,8 @@
 :root {
   --background: #ffffff;
   --foreground: #1e293b;
+  --font-cormorant: "Cormorant Garamond", Georgia, serif;
+  --font-inter: Arial, Helvetica, sans-serif;
 }
 
 @theme inline {
