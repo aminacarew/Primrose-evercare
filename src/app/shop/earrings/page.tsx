@@ -8,16 +8,16 @@ export default function EarringsPage() {
       <Navbar />
 
       <main>
-        <section className="bg-[#FFF5FA] px-6 py-20 text-center">
+        <section className="bg-[#FFC2F8] px-6 py-20 text-center">
           <p className="mb-4 text-sm uppercase tracking-[0.3em] text-[#D4A631]">
             Goddess Empire
           </p>
 
-          <h1 className="mb-6 text-5xl font-heading text-[#71304F]">
+          <h1 className="mb-6 text-5xl font-heading text-white">
             Earrings
           </h1>
 
-          <p className="mx-auto max-w-2xl text-lg leading-relaxed text-[#8B6478]">
+          <p className="mx-auto max-w-2xl text-lg leading-relaxed text-white">
             Discover beautiful earrings designed to make every Goddess feel
             special. From elegant everyday pieces to statement styles,
             something beautiful is coming.
@@ -45,7 +45,7 @@ export default function EarringsPage() {
           </div>
         </section>
 
-        <section className="bg-[#FFF5FA] px-6 py-12 text-center">
+        <section className="bg-[#FFC2F8] px-6 py-12 text-center">
           <Link
             href="/shop"
             className="mx-3 inline-block rounded-full bg-[#D43185] px-8 py-3 text-white transition hover:bg-[#71304F]"
