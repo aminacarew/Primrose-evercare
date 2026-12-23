@@ -8,16 +8,16 @@ export default function NecklacesPage() {
       <Navbar />
 
       <main className="bg-white">
-        <section className="bg-[#FFF5FA] px-6 py-20 text-center">
+        <section className="bg-[#FFC2F8] px-6 py-20 text-center">
           <p className="mb-4 text-sm uppercase tracking-[0.3em] text-[#D4A631]">
             Goddess Empire Jewellery
           </p>
 
-          <h1 className="font-heading text-5xl text-[#71304F] md:text-6xl">
+          <h1 className="font-heading text-5xl text-white md:text-6xl">
             Necklaces
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-[#8B6478]">
+          <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-white">
             Discover beautiful necklaces that bring elegance and
             personality to every outfit. From delicate everyday pieces
             to eye-catching statement styles, find something that
@@ -52,8 +52,8 @@ export default function NecklacesPage() {
           </div>
         </section>
 
-        <section className="bg-[#FFF5FA] px-6 py-14 text-center">
-          <h2 className="font-heading text-3xl text-[#71304F]">
+        <section className="bg-[#FFC2F8] px-6 py-14 text-center">
+          <h2 className="font-heading text-3xl text-white">
             Explore More Jewellery
           </h2>
 
