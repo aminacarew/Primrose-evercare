@@ -1,23 +1,23 @@
 import Link from "next/link";
 
 const countries = [
-  "Canada",
-  "Mexico",
-  "United States",
   "Belize",
+  "Canada",
   "Costa Rica",
   "El Salvador",
   "Guatemala",
   "Honduras",
+  "Mexico",
   "Nicaragua",
   "Panama",
+  "United States",
 ];
 
 export default function NorthAmericaPage() {
   return (
     <main className="min-h-screen bg-white px-6 py-16">
       <div className="mx-auto max-w-6xl text-center">
-        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-[#D4A631]">
+        <p className="mb-3 text-sm uppercase tracking-[0.3em] text-[#D4A631]">
           Goddess Globe Collection
         </p>
 
@@ -25,30 +25,26 @@ export default function NorthAmericaPage() {
           North America
         </h1>
 
-        <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-[#71304F]">
-          Discover jewellery inspired by the diversity, heritage and
-          creativity of North America. Celebrate the cultures and stories
-          that bring this region to life.
+        <p className="mx-auto mt-4 max-w-2xl text-[#71304F]">
+          Explore our selected North American countries and discover jewellery
+          inspired by their heritage, culture and beauty.
         </p>
 
-        <div className="mt-14">
-          <h2 className="font-heading text-3xl font-semibold text-[#D43185]">
-            Explore by Country
-          </h2>
-
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {countries.map((country) => (
-              <div
-                key={country}
-                className="flex min-h-32 items-center justify-center rounded-2xl border border-[#FFC2F8] bg-[#FFF5FC] p-6 font-heading text-2xl font-semibold text-[#D43185] transition-all duration-300 hover:bg-[#FFC2F8]"
-              >
-                {country}
-              </div>
-            ))}
-          </div>
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {countries.map((country) => (
+            <Link
+              key={country}
+              href={`/collections/goddess-globe/north-america/${country
+                .toLowerCase()
+                .replaceAll(" ", "-")}`}
+              className="rounded-2xl border border-[#FFC2F8] bg-[#FFF5FC] px-6 py-8 text-center font-heading text-2xl text-[#D43185] shadow-sm transition hover:-translate-y-1 hover:bg-[#FFE6F7] hover:shadow-md"
+            >
+              {country}
+            </Link>
+          ))}
         </div>
 
-        <div className="mt-16">
+        <div className="mt-12">
           <Link
             href="/collections/goddess-globe"
             className="inline-block rounded-full bg-[#D43185] px-8 py-3 text-white transition hover:bg-[#71304F]"
