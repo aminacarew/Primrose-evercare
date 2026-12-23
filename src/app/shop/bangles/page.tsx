@@ -8,16 +8,16 @@ export default function BanglesPage() {
       <Navbar />
 
       <main className="bg-white">
-        <section className="bg-[#FFF5FA] px-6 py-20 text-center">
+        <section className="bg-[#FFC2F8] px-6 py-20 text-center">
           <p className="mb-4 text-sm uppercase tracking-[0.3em] text-[#D4A631]">
             Goddess Empire Jewellery
           </p>
 
-          <h1 className="font-heading text-5xl text-[#71304F] md:text-6xl">
+          <h1 className="font-heading text-5xl text-white md:text-6xl">
             Bangles
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-[#8B6478]">
+          <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-white">
             Discover beautiful bangles to create your own signature
             style. Whether you love delicate details or statement
             pieces, find jewellery that celebrates your individuality.
@@ -51,8 +51,8 @@ export default function BanglesPage() {
           </div>
         </section>
 
-        <section className="bg-[#FFF5FA] px-6 py-14 text-center">
-          <h2 className="font-heading text-3xl text-[#71304F]">
+        <section className="bg-[#FFC2F8] px-6 py-14 text-center">
+          <h2 className="font-heading text-3xl text-white">
             Explore More Jewellery
           </h2>
 
