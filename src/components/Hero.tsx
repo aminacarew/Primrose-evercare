@@ -25,9 +25,6 @@ export default function Hero() {
                 Stay Pretty. Stay Golden.
               </h1>
 
-              <p className="mx-auto mt-5 max-w-xl text-base font-medium text-[#D4A631] drop-shadow-md sm:text-lg">
-                Build your Stack, Exculsive Jewel Pieces
-              </p>
 
               <Link
                 href="/collections/goddess-globe"
