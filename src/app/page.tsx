@@ -33,9 +33,8 @@ export default function Home() {
   </span>
 </h2>
 
-<p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-black">
-  Different cultures, different identities, one golden energy. Explore
-  jewellery inspired by beauty &amp; Heritage.
+<p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-black">
+  For the Girls who know their worth and wear it in Gold.
 </p>
 
             <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-5">
@@ -65,11 +64,10 @@ export default function Home() {
               The Goddess Globe Collection
             </h2>
 
-            <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-white">
-              Celebrate the beauty, culture and inspiration of the world
-              through our Goddess Globe Collection. Explore jewellery
-              inspired by different regions and their unique stories.
-            </p>
+            <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-black">
+  Different cultures, different identities, one golden energy. Explore
+  jewellery inspired by beauty &amp; Heritage.
+</p>
 
             <Link
               href="/collections/goddess-globe"
