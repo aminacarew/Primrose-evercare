@@ -26,12 +26,12 @@ export default function Home() {
   PRETTY GIRLS WEAR GOLD
  </p>
 
-            <h2 className="flex flex-wrap items-baseline justify-center gap-x-3 font-heading text-5xl text-[#D43185] md:flex-nowrap md:text-6xl">
-              <span>Stack your</span>
-              <span className="font-callem font-semibold text-[#FFC2F8]">
-                jewels
-              </span>
-            </h2>
+            <h2 className="flex flex-nowrap items-baseline justify-center gap-x-5 whitespace-nowrap font-heading text-5xl text-[#D43185] md:text-6xl">
+  <span>Stack your</span>
+  <span className="font-callem font-semibold text-[#FFC2F8]">
+    jewels
+  </span>
+</h2>
 
             <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-black">
               For the Girls who know their worth and wear it in Gold.
