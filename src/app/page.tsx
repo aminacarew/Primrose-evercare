@@ -57,7 +57,7 @@ export default function Home() {
         <section className="bg-[#FFC2F8] px-6 py-20">
           <div className="mx-auto max-w-5xl text-center">
             <p className="mb-3 text-sm uppercase tracking-[0.3em] text-[#D4A631]">
-              Jewellery Without Borders
+              FOR EVERY GODDESS GIRL, EVERYWHERE
             </p>
 
             <h2 className="font-heading text-4xl text-white md:text-5xl">
