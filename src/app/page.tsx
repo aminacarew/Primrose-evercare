@@ -22,16 +22,15 @@ export default function Home() {
         {/* Shop by Piece */}
         <section id="shop-by-piece" className="bg-white px-6 py-20">
           <div className="mx-auto max-w-7xl text-center">
-            <p className="mb-3 text-sm uppercase tracking-[0.3em] text-[#D4A631]">
-              Find Your Signature Style
-            
+      <p className="mb-3 text-sm uppercase tracking-[0.3em] text-[#D4A631]">
+  PRETTY GIRLS WEAR GOLD
 </p>
 
-<h2 className="font-sans text-5xl font-bold text-black md:text-6xl">
+<h2 className="font-heading text-5xl text-[#71304F] md:text-6xl">
   Stack our{" "}
-  <span className="font-callem text-[#FFC2F8] font-normal">
-    drip
-  </span>
+<span className="font-callem font-semibold text-[#FFC2F8]">
+  drip
+</span>
 </h2>
 
 <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-black">
