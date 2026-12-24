@@ -5,14 +5,17 @@ import Footer from "@/components/Footer";
 const products = [
   {
     name: "Everyday Elegance",
+    slug: "earrings-everyday-elegance",
     description: "A beautiful addition to your everyday jewellery collection.",
   },
   {
     name: "Timeless Statement",
+    slug: "earrings-timeless-statement",
     description: "A standout piece to bring your personal style to life.",
   },
   {
     name: "Classic Charm",
+    slug: "earrings-classic-charm",
     description: "A timeless design for every occasion.",
   },
 ];
@@ -61,9 +64,10 @@ export default function EarringsPage() {
 
           <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((product) => (
-              <div
-                key={product.name}
-                className="overflow-hidden rounded-2xl border border-[#F0D8E6] bg-white"
+              <Link
+                key={product.slug}
+                href={`/shop/product/${product.slug}`}
+                className="group block overflow-hidden rounded-2xl border border-[#F0D8E6] bg-white transition hover:shadow-lg"
               >
                 <div className="flex aspect-square items-center justify-center bg-[#FFF8FC] px-6 text-center">
                   <div>
@@ -89,7 +93,7 @@ export default function EarringsPage() {
                     Coming Soon
                   </p>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </section>
