@@ -33,8 +33,6 @@ export default function ProductPage() {
           </Link>
 
           <div className="mt-10 grid grid-cols-1 items-stretch gap-10 md:grid-cols-2 md:gap-12">
-
-            {/* Main product image */}
             <div className="flex aspect-[4/5] min-h-[420px] w-full items-center justify-center overflow-hidden rounded-3xl border border-[#F0D8E6] bg-[#FFF8FC] px-6 text-center">
               <div>
                 <p className="font-heading text-4xl text-[#D43185] md:text-5xl">
@@ -46,21 +44,20 @@ export default function ProductPage() {
               </div>
             </div>
 
-            {/* Product information */}
             <div className="flex flex-col justify-center py-8">
               <p className="mb-5 text-sm uppercase tracking-[0.3em] text-[#D4A631]">
                 Goddess Empire Jewellery
               </p>
 
-              <h1 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 leading-[1.15]">
+              <h1 className="flex flex-wrap items-baseline gap-x-2 gap-y-1 leading-[1.15] md:flex-nowrap md:whitespace-nowrap">
                 {mainName && (
-                  <span className="font-sans text-5xl font-bold tracking-tight text-black md:text-6xl lg:text-7xl">
+                  <span className="font-sans text-5xl font-bold tracking-tight text-black md:text-5xl lg:text-6xl">
                     {mainName}
                   </span>
                 )}
 
-                <span className="font-callem text-6xl font-normal text-[#FFC2F8] md:text-7xl lg:text-8xl">
-                  {finalWord}
+                <span className="font-callem text-6xl font-semibold lowercase text-[#FFC2F8] md:text-6xl lg:text-7xl">
+                  {finalWord.toLowerCase()}
                 </span>
               </h1>
 
