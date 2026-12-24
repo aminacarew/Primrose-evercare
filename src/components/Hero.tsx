@@ -22,7 +22,7 @@ export default function Hero() {
           <div className="absolute inset-0 flex items-center justify-center px-6 text-center">
             <div className="max-w-3xl">
               <h1 className="font-heading text-3xl font-semibold leading-tight whitespace-nowrap sm:text-4xl lg:text-6xl text-[#FFC2F8] drop-shadow-lg sm:text-5xl lg:text-7xl">
-                Goddess Girl Goddess Jewels
+                Stay Pretty. Stay Golden.
               </h1>
 
               <p className="mx-auto mt-5 max-w-xl text-base font-medium text-[#D4A631] drop-shadow-md sm:text-lg">
