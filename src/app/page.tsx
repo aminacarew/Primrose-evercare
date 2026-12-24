@@ -25,8 +25,6 @@ export default function Home() {
             <p className="mb-3 text-sm uppercase tracking-[0.3em] text-[#D4A631]">
               Find Your Signature Style
             
-<p className="mb-3 text-sm uppercase tracking-[0.3em] text-[#D4A631]">
-  PRETTY GIRLS WEAR GOLD
 </p>
 
 <h2 className="font-sans text-5xl font-bold text-black md:text-6xl">
