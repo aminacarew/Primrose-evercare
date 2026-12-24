@@ -10,13 +10,16 @@ export default function ProductPage() {
   const params = useParams<{ slug: string }>();
   const [quantity, setQuantity] = useState(1);
 
-  const productName = params.slug
-    .split("-")
+  const slugParts = params.slug.split("-");
+  const productName = slugParts.slice(1).join(" ");
+
+  const formattedName = productName
+    .split(" ")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 
-  const nameParts = productName.split(" ");
-  const finalWord = nameParts.pop() ?? productName;
+  const nameParts = formattedName.split(" ");
+  const finalWord = nameParts.pop() ?? formattedName;
   const mainName = nameParts.join(" ");
 
   return (
@@ -49,17 +52,18 @@ export default function ProductPage() {
                 Goddess Empire Jewellery
               </p>
 
-            <h1 className="flex flex-wrap items-baseline gap-x-4 gap-y-1 leading-none md:flex-nowrap">
-  {mainName && (
-    <span className="font-sans text-5xl font-bold tracking-tight text-black md:text-5xl lg:text-6xl">
-      {mainName}
-    </span>
-  )}
+              <h1 className="flex flex-wrap items-baseline gap-x-4 gap-y-1 leading-none md:flex-nowrap">
+                {mainName && (
+                  <span className="font-sans text-5xl font-bold tracking-tight text-black md:text-5xl lg:text-6xl">
+                    {mainName}
+                  </span>
+                )}
 
-  <span className="font-callem relative top-2 text-6xl font-semibold lowercase leading-none text-[#FFC2F8] md:top-3 md:text-6xl lg:text-7xl">
-    {finalWord.toLowerCase()}
-  </span>
-</h1>
+                <span className="font-callem relative top-2 text-6xl font-semibold lowercase leading-none text-[#FFC2F8] md:top-3 md:text-6xl lg:text-7xl">
+                  {finalWord.toLowerCase()}
+                </span>
+              </h1>
+
               <p className="mt-6 text-lg font-semibold text-[#D43185]">
                 Price coming soon
               </p>
