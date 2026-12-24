@@ -33,7 +33,9 @@ export default function ProductPage() {
           </Link>
 
           <div className="mt-10 grid grid-cols-1 items-stretch gap-10 md:grid-cols-2 md:gap-12">
-            <div className="flex aspect-[4/5] min-h-[420px] w-full items-center justify-center border border-[#F0D8E6] bg-[#FFF8FC] px-6 text-center">
+
+            {/* Main product image */}
+            <div className="flex aspect-[4/5] min-h-[420px] w-full items-center justify-center overflow-hidden rounded-3xl border border-[#F0D8E6] bg-[#FFF8FC] px-6 text-center">
               <div>
                 <p className="font-heading text-4xl text-[#D43185] md:text-5xl">
                   Goddess Empire
@@ -44,27 +46,20 @@ export default function ProductPage() {
               </div>
             </div>
 
+            {/* Product information */}
             <div className="flex flex-col justify-center py-8">
               <p className="mb-5 text-sm uppercase tracking-[0.3em] text-[#D4A631]">
                 Goddess Empire Jewellery
               </p>
 
-              <h1 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 leading-[1.05]">
+              <h1 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 leading-[1.15]">
                 {mainName && (
-                  <span className="font-sans text-5xl font-bold tracking-tight text-[#71304F] md:text-6xl lg:text-7xl">
+                  <span className="font-sans text-5xl font-bold tracking-tight text-black md:text-6xl lg:text-7xl">
                     {mainName}
                   </span>
                 )}
 
-                <span
-                  className="italic"
-                  style={{
-                    fontFamily: "'Brush Script MT', 'Segoe Script', cursive",
-                    color: "#FFC2F8",
-                    fontSize: "clamp(3.5rem, 6vw, 5.5rem)",
-                    fontWeight: 400,
-                  }}
-                >
+                <span className="font-callem text-6xl font-normal text-[#FFC2F8] md:text-7xl lg:text-8xl">
                   {finalWord}
                 </span>
               </h1>
@@ -75,28 +70,28 @@ export default function ProductPage() {
 
               <div className="my-8 border-t border-[#F0D8E6]" />
 
-              <h2 className="font-heading text-2xl text-[#71304F]">
+              <h2 className="font-heading text-2xl text-black">
                 Product Description
               </h2>
 
-              <p className="mt-4 text-sm leading-8 text-[#8B6478]">
+              <p className="mt-4 text-sm leading-8 text-black">
                 Discover a beautiful piece from Goddess Empire.
                 Full product details, materials and care information
                 will be added soon.
               </p>
 
               <div className="mt-8">
-                <p className="text-sm font-semibold text-[#71304F]">
+                <p className="text-sm font-semibold text-black">
                   Available Options
                 </p>
 
-                <p className="mt-2 text-sm text-[#8B6478]">
+                <p className="mt-2 text-sm text-black">
                   Product options will be available soon.
                 </p>
               </div>
 
               <div className="mt-8">
-                <p className="mb-3 text-sm font-semibold text-[#71304F]">
+                <p className="mb-3 text-sm font-semibold text-black">
                   Quantity
                 </p>
 
@@ -108,13 +103,13 @@ export default function ProductPage() {
                     }
                     disabled={quantity === 1}
                     aria-label="Decrease quantity"
-                    className="px-5 py-3 text-lg text-[#D43185] transition hover:bg-[#FFF8FC] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="px-5 py-3 text-lg text-black transition hover:bg-[#FFF8FC] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     −
                   </button>
 
                   <span
-                    className="min-w-12 text-center text-sm font-semibold text-[#71304F]"
+                    className="min-w-12 text-center text-sm font-semibold text-black"
                     aria-live="polite"
                   >
                     {quantity}
@@ -124,7 +119,7 @@ export default function ProductPage() {
                     type="button"
                     onClick={() => setQuantity((current) => current + 1)}
                     aria-label="Increase quantity"
-                    className="px-5 py-3 text-lg text-[#D43185] transition hover:bg-[#FFF8FC]"
+                    className="px-5 py-3 text-lg text-black transition hover:bg-[#FFF8FC]"
                   >
                     +
                   </button>
@@ -134,12 +129,12 @@ export default function ProductPage() {
               <button
                 type="button"
                 disabled
-                className="mt-8 w-full cursor-not-allowed border border-[#F0D8E6] bg-[#FFC2F8] px-8 py-4 text-sm font-semibold uppercase tracking-wider text-[#71304F] opacity-70"
+                className="mt-8 w-full cursor-not-allowed border border-[#F0D8E6] bg-[#FFC2F8] px-8 py-4 text-sm font-semibold uppercase tracking-wider text-black opacity-100"
               >
                 Add to Basket — Coming Soon
               </button>
 
-              <p className="mt-4 text-center text-xs text-[#8B6478]">
+              <p className="mt-4 text-center text-xs text-black">
                 Online shopping will be available soon.
               </p>
             </div>
