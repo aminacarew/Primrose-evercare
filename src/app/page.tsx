@@ -26,10 +26,10 @@ export default function Home() {
   PRETTY GIRLS WEAR GOLD
 </p>
 
-<h2 className="font-heading text-5xl text-[#D43185] md:text-6xl">
-  Stack your{" "}
-  <span className="font-callem font-semibold text-[#FFC2F8]">
-    drip
+<h2 className="flex flex-wrap items-baseline justify-center gap-x-3 font-heading text-5xl text-[#D43185] md:flex-nowrap md:text-6xl">
+  <span>Stack your</span>
+  <span className="font-callem text-[#FFC2F8] font-semibold">
+    jewels
   </span>
 </h2>
 
