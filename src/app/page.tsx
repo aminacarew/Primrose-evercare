@@ -24,16 +24,21 @@ export default function Home() {
           <div className="mx-auto max-w-7xl text-center">
             <p className="mb-3 text-sm uppercase tracking-[0.3em] text-[#D4A631]">
               Find Your Signature Style
-            </p>
+            
+<p className="mb-3 text-sm uppercase tracking-[0.3em] text-[#D4A631]">
+  PRETTY GIRLS WEAR GOLD
+</p>
 
-            <h2 className="font-heading text-4xl text-[#71304F] md:text-5xl">
-              Shop by Piece
-            </h2>
+<h2 className="font-sans text-5xl font-bold text-black md:text-6xl">
+  Stack our{" "}
+  <span className="font-callem text-[#FFC2F8] font-normal">
+    drip
+  </span>
+</h2>
 
-            <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#8B6478]">
-              Discover beautiful pieces to express your style and celebrate
-              the goddess within.
-            </p>
+<p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-black">
+  For the Girls who know their worth and wear it in Gold.
+</p>
 
             <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-5">
               {categories.map((category) => (
