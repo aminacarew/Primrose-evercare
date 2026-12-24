@@ -24,18 +24,18 @@ export default function Home() {
           <div className="mx-auto max-w-7xl text-center">
       <p className="mb-3 text-sm uppercase tracking-[0.3em] text-[#D4A631]">
   PRETTY GIRLS WEAR GOLD
-</p>
+ </p>
 
-<h2 className="flex flex-wrap items-baseline justify-center gap-x-3 font-heading text-5xl text-[#D43185] md:flex-nowrap md:text-6xl">
-  <span>Stack your</span>
-  <span className="font-callem text-[#FFC2F8] font-semibold">
-    jewels
-  </span>
-</h2>
+            <h2 className="flex flex-wrap items-baseline justify-center gap-x-3 font-heading text-5xl text-[#D43185] md:flex-nowrap md:text-6xl">
+              <span>Stack your</span>
+              <span className="font-callem font-semibold text-[#FFC2F8]">
+                jewels
+              </span>
+            </h2>
 
-<p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-black">
-  For the Girls who know their worth and wear it in Gold.
-</p>
+            <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-black">
+              For the Girls who know their worth and wear it in Gold.
+            </p>
 
             <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-5">
               {categories.map((category) => (
