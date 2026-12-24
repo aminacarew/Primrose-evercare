@@ -40,18 +40,11 @@ export default function Home() {
                 <Link
                   key={category}
                   href={`/shop/${category.toLowerCase()}`}
-                  className="group flex items-center justify-center"
+                  className="group relative flex h-48 items-center justify-center overflow-hidden rounded-t-full bg-[#FFC2F8] p-5 transition-colors duration-300 hover:bg-[#FFEAF5]"
                 >
-                  <div
-                    className="flex h-48 w-full items-center justify-center overflow-hidden bg-[#FFC2F8] p-5 transition-colors duration-300 group-hover:bg-[#FFEAF5]"
-                    style={{
-                      borderRadius: "50% 50% 0 0 / 22% 22% 0 0",
-                    }}
-                  >
-                    <h3 className="font-heading text-2xl text-white">
-                      {category}
-                    </h3>
-                  </div>
+                  <h3 className="relative z-10 font-heading text-2xl text-white">
+                    {category}
+                  </h3>
                 </Link>
               ))}
             </div>
