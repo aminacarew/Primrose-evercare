@@ -1,26 +1,28 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { createClient } from "@/lib/supabase-server";
 
-const products = [
-  {
-    name: "Everyday Elegance",
-    slug: "rings-everyday-elegance",
-    description: "A beautiful addition to your everyday jewellery collection.",
-  },
-  {
-    name: "Timeless Statement",
-    slug: "rings-timeless-statement",
-    description: "A standout piece to bring your personal style to life.",
-  },
-  {
-    name: "Classic Charm",
-    slug: "rings-classic-charm",
-    description: "A timeless design for every occasion.",
-  },
-];
+type Product = {
+  id: string;
+  name: string;
+  slug: string;
+  description: string | null;
+  price: number | null;
+  currency: string;
+  images: string[];
+};
 
-export default function RingsPage() {
+export default async function RingsPage() {
+  const supabase = await createClient();
+
+  const { data: products } = await supabase
+    .from("products")
+    .select("id, name, slug, description, price, currency, images")
+    .eq("category", "rings")
+    .eq("is_active", true)
+    .order("created_at", { ascending: false });
+
   return (
     <>
       <Navbar />
@@ -58,40 +60,64 @@ export default function RingsPage() {
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {products.map((product) => (
-              <Link
-                key={product.slug}
-                href={`/shop/product/${product.slug}`}
-                className="group block overflow-hidden border border-[#F0D8E6] bg-white transition hover:shadow-lg"
-              >
-                <div className="flex aspect-square items-center justify-center bg-[#FFF8FC] px-6 text-center">
-                  <div>
-                    <p className="font-heading text-2xl text-[#D43185]">
-                      Goddess Empire
-                    </p>
-                    <p className="mt-2 text-xs uppercase tracking-[0.2em] text-[#8B6478]">
-                      Product image coming soon
-                    </p>
+          {products && products.length > 0 ? (
+            <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {products.map((product) => (
+                <Link
+                  key={product.id}
+                  href={`/shop/product/${product.slug}`}
+                  className="group block overflow-hidden border border-[#F0D8E6] bg-white transition hover:shadow-lg"
+                >
+                  <div className="flex aspect-square items-center justify-center bg-[#FFF8FC] px-6 text-center">
+                    {product.images?.[0] ? (
+                      <img
+                        src={product.images[0]}
+                        alt={product.name}
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div>
+                        <p className="font-heading text-2xl text-[#D43185]">
+                          Goddess Empire
+                        </p>
+                        <p className="mt-2 text-xs uppercase tracking-[0.2em] text-[#8B6478]">
+                          Product image coming soon
+                        </p>
+                      </div>
+                    )}
                   </div>
-                </div>
 
-                <div className="px-5 py-6 text-center">
-                  <h3 className="font-heading text-2xl text-[#71304F]">
-                    {product.name}
-                  </h3>
+                  <div className="px-5 py-6 text-center">
+                    <h3 className="font-heading text-2xl text-[#71304F]">
+                      {product.name}
+                    </h3>
 
-                  <p className="mt-3 text-sm leading-7 text-[#8B6478]">
-                    {product.description}
-                  </p>
+                    {product.description && (
+                      <p className="mt-3 text-sm leading-7 text-[#8B6478]">
+                        {product.description}
+                      </p>
+                    )}
 
-                  <p className="mt-5 text-sm font-semibold uppercase tracking-wider text-[#D43185]">
-                    Coming Soon
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
+                    {product.price !== null && (
+                      <p className="mt-5 text-sm font-semibold text-[#D43185]">
+                        {new Intl.NumberFormat("en-GB", {
+                          style: "currency",
+                          currency: product.currency || "GBP",
+                        }).format(product.price)}
+                      </p>
+                    )}
+                  </div>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <div className="mt-12 text-center">
+              <p className="text-sm leading-7 text-[#8B6478]">
+                Our ring collection is being prepared. Please check back
+                soon to discover your next favourite pieces.
+              </p>
+            </div>
+          )}
         </section>
 
         <section className="bg-[#FFC2F8] px-6 py-14 text-center">
