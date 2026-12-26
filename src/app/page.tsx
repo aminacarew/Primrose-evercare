@@ -2,6 +2,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
+import { createClient } from "@/lib/supabase-server";
 
 const categories = [
   "Bangles",
@@ -11,7 +12,26 @@ const categories = [
   "Earrings",
 ];
 
-export default function Home() {
+type Product = {
+  id: string;
+  name: string;
+  slug: string;
+  description: string | null;
+  price: number | null;
+  currency: string;
+  images: string[];
+};
+
+export default async function Home() {
+  const supabase = await createClient();
+
+  const { data: products } = await supabase
+    .from("products")
+    .select("id, name, slug, description, price, currency, images")
+    .eq("is_active", true)
+    .order("created_at", { ascending: false })
+    .limit(3);
+
   return (
     <>
       <Navbar />
@@ -22,16 +42,16 @@ export default function Home() {
         {/* Shop by Piece */}
         <section id="shop-by-piece" className="bg-white px-6 py-20">
           <div className="mx-auto max-w-7xl text-center">
-      <p className="mb-3 text-sm uppercase tracking-[0.3em] text-[#D4A631]">
-  PRETTY GIRLS WEAR GOLD
- </p>
+            <p className="mb-3 text-sm uppercase tracking-[0.3em] text-[#D4A631]">
+              PRETTY GIRLS WEAR GOLD
+            </p>
 
             <h2 className="flex flex-nowrap items-baseline justify-center gap-x-5 whitespace-nowrap font-heading text-5xl text-[#D43185] md:text-6xl">
-  <span>Stack your</span>
-  <span className="font-callem font-semibold text-[#FFC2F8]">
-    jewels
-  </span>
-</h2>
+              <span>Stack your</span>
+              <span className="font-callem font-semibold text-[#FFC2F8]">
+                jewels
+              </span>
+            </h2>
 
             <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-black">
               For the Girls who know their worth and wear it in Gold.
@@ -65,9 +85,9 @@ export default function Home() {
             </h2>
 
             <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-black">
-  Different cultures, different identities, one golden energy. Explore
-  jewellery inspired by beauty &amp; Heritage.
-</p>
+              Different cultures, different identities, one golden energy. Explore
+              jewellery inspired by beauty &amp; Heritage.
+            </p>
 
             <Link
               href="/collections/goddess-globe"
@@ -89,19 +109,79 @@ export default function Home() {
               Our Jewellery Collection
             </h2>
 
-            <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#8B6478]">
-              Beautiful pieces are on their way. Keep an eye out for the
-              first Goddess Empire collection.
-            </p>
+            {products && products.length > 0 ? (
+              <>
+                <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#8B6478]">
+                  Discover beautiful pieces from the Goddess Empire collection.
+                </p>
 
-            <div className="mx-auto mt-10 max-w-2xl border border-[#F0D8E6] bg-[#FFF8FC] px-6 py-12">
-              <p className="font-heading text-3xl text-[#D43185]">
-                Something Beautiful Is Coming
-              </p>
-              <p className="mt-3 text-sm text-[#8B6478]">
-                Our first pieces will be revealed here.
-              </p>
-            </div>
+                <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                  {products.map((product) => (
+                    <Link
+                      key={product.id}
+                      href={`/shop/product/${product.slug}`}
+                      className="group block overflow-hidden border border-[#F0D8E6] bg-white transition hover:shadow-lg"
+                    >
+                      <div className="flex aspect-square items-center justify-center bg-[#FFF8FC] px-6 text-center">
+                        {product.images?.[0] ? (
+                          <img
+                            src={product.images[0]}
+                            alt={product.name}
+                            className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                          />
+                        ) : (
+                          <div>
+                            <p className="font-heading text-2xl text-[#D43185]">
+                              Goddess Empire
+                            </p>
+                            <p className="mt-2 text-xs uppercase tracking-[0.2em] text-[#8B6478]">
+                              Product image coming soon
+                            </p>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="px-5 py-6 text-center">
+                        <h3 className="font-heading text-2xl text-[#71304F]">
+                          {product.name}
+                        </h3>
+
+                        {product.description && (
+                          <p className="mt-3 text-sm leading-7 text-[#8B6478]">
+                            {product.description}
+                          </p>
+                        )}
+
+                        {product.price !== null && (
+                          <p className="mt-5 text-sm font-semibold text-[#D43185]">
+                            {new Intl.NumberFormat("en-GB", {
+                              style: "currency",
+                              currency: product.currency || "GBP",
+                            }).format(product.price)}
+                          </p>
+                        )}
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#8B6478]">
+                  Beautiful pieces are on their way. Keep an eye out for the
+                  first Goddess Empire collection.
+                </p>
+
+                <div className="mx-auto mt-10 max-w-2xl border border-[#F0D8E6] bg-[#FFF8FC] px-6 py-12">
+                  <p className="font-heading text-3xl text-[#D43185]">
+                    Something Beautiful Is Coming
+                  </p>
+                  <p className="mt-3 text-sm text-[#8B6478]">
+                    Our first pieces will be revealed here.
+                  </p>
+                </div>
+              </>
+            )}
           </div>
         </section>
 
