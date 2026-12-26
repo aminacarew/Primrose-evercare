@@ -2,12 +2,16 @@ import Link from "next/link";
 
 const countries = [
   "Albania",
+  "Andorra",
   "Austria",
+  "Belarus",
   "Belgium",
+  "Bosnia and Herzegovina",
+  "Bulgaria",
   "Croatia",
-  "Cyprus",
-  "Czech Republic",
+  "Czechia",
   "Denmark",
+  "Estonia",
   "Finland",
   "France",
   "Germany",
@@ -16,16 +20,42 @@ const countries = [
   "Iceland",
   "Ireland",
   "Italy",
+  "Kosovo",
+  "Latvia",
+  "Liechtenstein",
+  "Lithuania",
+  "Luxembourg",
+  "Malta",
+  "Moldova",
+  "Monaco",
+  "Montenegro",
   "Netherlands",
-  "Norway",
+  "North Macedonia",
   "Poland",
   "Portugal",
   "Romania",
+  "Russia",
+  "San Marino",
+  "Serbia",
+  "Slovakia",
+  "Slovenia",
   "Spain",
   "Sweden",
   "Switzerland",
+  "Turkey",
+  "Ukraine",
   "United Kingdom",
+  "Vatican City",
 ];
+
+const createSlug = (value: string) =>
+  value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 
 export default function EuropePage() {
   return (
@@ -48,9 +78,7 @@ export default function EuropePage() {
           {countries.map((country) => (
             <Link
               key={country}
-              href={`/collections/goddess-globe/europe/${country
-                .toLowerCase()
-                .replaceAll(" ", "-")}`}
+              href={`/collections/goddess-globe/europe/${createSlug(country)}`}
               className="rounded-2xl border border-[#FFC2F8] bg-[#FFF5FC] px-6 py-8 text-center font-heading text-2xl text-[#D43185] shadow-sm transition hover:-translate-y-1 hover:bg-[#FFE6F7] hover:shadow-md"
             >
               {country}
