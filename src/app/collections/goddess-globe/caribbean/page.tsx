@@ -2,17 +2,38 @@ import Link from "next/link";
 
 const countries = [
   "Antigua and Barbuda",
+  "Aruba",
+  "Bahamas",
   "Barbados",
+  "Bonaire",
+  "British Virgin Islands",
+  "Cayman Islands",
   "Cuba",
+  "Curaçao",
   "Dominica",
   "Dominican Republic",
   "Grenada",
+  "Guadeloupe",
   "Haiti",
   "Jamaica",
-  "Saint Lucia",
-  "Saint Vincent and the Grenadines",
+  "Martinique",
+  "Montserrat",
+  "Puerto Rico",
+  "Sint Maarten & Saint-Martin",
+  "St Kitts and Nevis",
+  "St Lucia",
+  "St Vincent",
   "Trinidad and Tobago",
 ];
+
+const createSlug = (value: string) =>
+  value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 
 export default function CaribbeanPage() {
   return (
@@ -40,7 +61,7 @@ export default function CaribbeanPage() {
           {countries.map((country) => (
             <Link
               key={country}
-              href={`/collections/goddess-globe/caribbean/${country.toLowerCase().replaceAll(" ", "-")}`}
+              href={`/collections/goddess-globe/caribbean/${createSlug(country)}`}
               className="flex min-h-32 items-center justify-center rounded-2xl border border-[#FFC2F8] bg-[#FFF5FC] p-6 font-heading text-2xl font-semibold text-[#D43185] transition-all duration-300 hover:bg-[#FFC2F8]"
             >
               {country}
