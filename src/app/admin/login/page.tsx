@@ -57,7 +57,7 @@ export default function AdminLoginPage() {
     );
 
     if (error) {
-      setError("We couldn't send the reset email. Please try again.");
+      setError(error.message);
     } else {
       setMessage("Password reset email sent. Please check your Gmail inbox.");
     }
