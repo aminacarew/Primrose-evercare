@@ -3,6 +3,7 @@ import Link from "next/link";
 const countries = [
   "Australia",
   "Fiji",
+  "Guam",
   "Kiribati",
   "Marshall Islands",
   "Micronesia",
