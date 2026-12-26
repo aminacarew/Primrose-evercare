@@ -1,14 +1,70 @@
 import Link from "next/link";
 
 const countries = [
+  "Algeria",
+  "Angola",
+  "Benin",
+  "Botswana",
+  "Burkina Faso",
+  "Burundi",
+  "Cabo Verde",
+  "Cameroon",
+  "Central African Republic",
+  "Chad",
+  "Comoros",
+  "Democratic Republic of Congo",
+  "Djibouti",
+  "Egypt",
+  "Equatorial Guinea",
+  "Eritrea",
+  "Eswatini",
+  "Ethiopia",
+  "Ethiopia (Tigray Region)",
+  "Gabon",
+  "Gambia",
   "Ghana",
+  "Guinea",
+  "Ivory Coast",
   "Kenya",
+  "Lesotho",
+  "Liberia",
+  "Libya",
+  "Madagascar",
+  "Malawi",
+  "Mali",
+  "Mauritania",
+  "Mauritius",
+  "Morocco",
+  "Mozambique",
+  "Namibia",
+  "Niger",
   "Nigeria",
+  "Republic of the Congo",
+  "Rwanda",
+  "São Tomé and Príncipe",
+  "Senegal",
+  "Seychelles",
   "Sierra Leone",
+  "Somalia",
   "South Africa",
+  "South Sudan",
+  "Sudan",
+  "Tanzania",
+  "Togo",
+  "Tunisia",
   "Uganda",
+  "Zambia",
   "Zimbabwe",
 ];
+
+const createSlug = (value: string) =>
+  value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 
 export default function AfricaPage() {
   return (
@@ -35,7 +91,7 @@ export default function AfricaPage() {
           {countries.map((country) => (
             <Link
               key={country}
-              href={`/collections/goddess-globe/africa/${country.toLowerCase().replaceAll(" ", "-")}`}
+              href={`/collections/goddess-globe/africa/${createSlug(country)}`}
               className="flex min-h-32 items-center justify-center rounded-2xl border border-[#FFC2F8] bg-[#FFF5FC] p-6 font-heading text-2xl font-semibold text-[#D43185] transition-all duration-300 hover:bg-[#FFC2F8]"
             >
               {country}
