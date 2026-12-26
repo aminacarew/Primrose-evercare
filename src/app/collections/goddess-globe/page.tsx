@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const regions = [
   "Africa",
   "Asia",
@@ -33,7 +35,7 @@ export default function GoddessGlobePage() {
 
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {regions.map((region) => (
-              <a
+              <Link
                 key={region}
                 href={`/collections/goddess-globe/${region
                   .toLowerCase()
@@ -41,7 +43,7 @@ export default function GoddessGlobePage() {
                 className="flex min-h-32 items-center justify-center rounded-2xl border border-[#FFC2F8] bg-[#FFF5FC] p-6 font-heading text-2xl font-semibold text-[#D43185] transition-all duration-300 hover:bg-[#FFC2F8]"
               >
                 {region}
-              </a>
+              </Link>
             ))}
           </div>
         </div>
