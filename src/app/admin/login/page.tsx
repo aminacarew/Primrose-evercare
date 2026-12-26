@@ -9,11 +9,14 @@ export default function AdminLoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const [resetLoading, setResetLoading] = useState(false);
 
   async function handleLogin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
+    setMessage("");
     setLoading(true);
 
     const supabase = createClient();
@@ -31,6 +34,35 @@ export default function AdminLoginPage() {
 
     router.push("/admin");
     router.refresh();
+  }
+
+  async function handlePasswordReset() {
+    setError("");
+    setMessage("");
+
+    if (!email.trim()) {
+      setError("Please enter your Gmail address first.");
+      return;
+    }
+
+    setResetLoading(true);
+
+    const supabase = createClient();
+
+    const { error } = await supabase.auth.resetPasswordForEmail(
+      email.trim(),
+      {
+        redirectTo: `${window.location.origin}/admin/reset-password`,
+      }
+    );
+
+    if (error) {
+      setError("We couldn't send the reset email. Please try again.");
+    } else {
+      setMessage("Password reset email sent. Please check your Gmail inbox.");
+    }
+
+    setResetLoading(false);
   }
 
   return (
@@ -91,9 +123,26 @@ export default function AdminLoginPage() {
             />
           </div>
 
+          <div className="text-right">
+            <button
+              type="button"
+              onClick={handlePasswordReset}
+              disabled={resetLoading}
+              className="text-sm text-[#D43185] underline underline-offset-4 disabled:opacity-60"
+            >
+              {resetLoading ? "SENDING..." : "Forgot password?"}
+            </button>
+          </div>
+
           {error && (
             <p className="text-sm text-red-600" role="alert">
               {error}
+            </p>
+          )}
+
+          {message && (
+            <p className="text-sm text-green-700" role="status">
+              {message}
             </p>
           )}
 
