@@ -1,5 +1,32 @@
 import Link from "next/link";
 
+const specialCountryNames: Record<string, string> = {
+  "ethiopia-tigray-region": "Ethiopia (Tigray Region)",
+  "sint-maarten-and-saint-martin": "Sint Maarten & Saint-Martin",
+  "sao-tome-and-principe": "São Tomé and Príncipe",
+  "st-kitts-and-nevis": "St Kitts and Nevis",
+  "st-lucia": "St Lucia",
+  "st-vincent": "St Vincent",
+  "curacao": "Curaçao",
+};
+
+const formatName = (value: string) => {
+  const smallWords = ["and", "of", "the"];
+
+  return value
+    .split("-")
+    .map((word, index) => {
+      const lowerWord = word.toLowerCase();
+
+      if (index > 0 && smallWords.includes(lowerWord)) {
+        return lowerWord;
+      }
+
+      return lowerWord.charAt(0).toUpperCase() + lowerWord.slice(1);
+    })
+    .join(" ");
+};
+
 export default async function CountryPage({
   params,
 }: {
@@ -7,13 +34,9 @@ export default async function CountryPage({
 }) {
   const { region, country } = await params;
 
-  const formatName = (value: string) =>
-    value
-      .split("-")
-      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(" ");
+  const countryName =
+    specialCountryNames[country] || formatName(country);
 
-  const countryName = formatName(country);
   const regionName = formatName(region);
 
   return (
