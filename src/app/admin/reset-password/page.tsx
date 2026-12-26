@@ -31,13 +31,12 @@ export default function AdminResetPasswordPage() {
 
     const { error } = await supabase.auth.updateUser({ password });
 
-    if (error) {
-      setError(
-        "Your reset link may have expired. Please request a new password reset."
-      );
-      setLoading(false);
-      return;
-    }
+    
+if (error) {
+  setError(error.message);
+  setLoading(false);
+  return;
+}
 
     router.replace("/admin");
     router.refresh();
